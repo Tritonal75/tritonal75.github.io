@@ -87,3 +87,31 @@ export function saveState(storage, state) {
     return false;
   }
 }
+
+const BACKUP_APP = 'card-picker';
+const BACKUP_VERSION = 1;
+
+/** The text of a backup file holding everything the user has entered. */
+export function exportBackup(state, exportedAt) {
+  return JSON.stringify({ app: BACKUP_APP, version: BACKUP_VERSION, exportedAt, state }, null, 2);
+}
+
+/**
+ * Reads a backup file's text and returns the state it holds.
+ * Throws an Error with a message fit to show the user when the file is not a usable backup.
+ */
+export function parseBackup(text, catalog) {
+  let backup;
+  try {
+    backup = JSON.parse(text);
+  } catch {
+    throw new Error('That file is not a Card Picker backup.');
+  }
+  if (!isPlainObject(backup) || backup.app !== BACKUP_APP || !isPlainObject(backup.state)) {
+    throw new Error('That file is not a Card Picker backup.');
+  }
+  if (!Number.isInteger(backup.version) || backup.version > BACKUP_VERSION) {
+    throw new Error('That backup was made by a newer version of Card Picker. Reload the app and try again.');
+  }
+  return normalizeState(backup.state, catalog);
+}

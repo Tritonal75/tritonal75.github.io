@@ -10,7 +10,7 @@ import {
   formatDollars,
   formatPct,
 } from './explain.js';
-import { loadState, saveState } from './store.js';
+import { exportBackup, loadState, parseBackup, saveState } from './store.js';
 
 const root = document.getElementById('app');
 
@@ -47,6 +47,8 @@ async function loadCatalog() {
 let catalog;
 let state;
 let storageWorks = true;
+// Result of the last backup or restore, shown once in the Wallet.
+let backupMessage = null;
 // The purchase being looked up. Not saved: it starts fresh on each visit.
 const purchase = { category: null, abroad: false, amount: '' };
 
@@ -423,6 +425,66 @@ function valuationControls() {
     );
 }
 
+function downloadBackup() {
+  const today = localToday();
+  const url = URL.createObjectURL(new Blob([exportBackup(state, today)], { type: 'application/json' }));
+  const link = h('a', { href: url, download: `card-picker-backup-${today}.json` });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  backupMessage = { ok: true, text: 'Backup downloaded. Keep the file somewhere safe.' };
+  render();
+}
+
+async function restoreBackup(file) {
+  try {
+    const restored = parseBackup(await file.text(), catalog);
+    const count = restored.wallet.length;
+    const question = `Replace everything in this browser with the backup (${count} card${count === 1 ? '' : 's'})?`;
+    if (!window.confirm(question)) return;
+    state = restored;
+    storageWorks = saveState(localStorage, state);
+    backupMessage = { ok: true, text: `Backup restored: ${count} card${count === 1 ? '' : 's'} in your wallet.` };
+  } catch (error) {
+    backupMessage = { ok: false, text: error.message };
+  }
+  render();
+}
+
+function backupControls() {
+  const message = backupMessage;
+  backupMessage = null;
+  return [
+    h('h2', {}, 'Backup'),
+    h(
+      'p',
+      { class: 'hint' },
+      'Your wallet, ticks and settings live only in this browser. Download a backup to keep a copy or to move them to another device.',
+    ),
+    h(
+      'div',
+      { class: 'backup-actions' },
+      h('button', { type: 'button', class: 'button secondary', onclick: downloadBackup }, 'Download backup'),
+      h(
+        'label',
+        { class: 'button secondary' },
+        'Restore from backup',
+        h('input', {
+          type: 'file',
+          accept: 'application/json,.json',
+          class: 'visually-hidden',
+          onchange: (event) => {
+            const [file] = event.target.files;
+            if (file) restoreBackup(file);
+          },
+        }),
+      ),
+    ),
+    message ? h('p', { class: message.ok ? 'notice' : 'warning', role: 'status' }, message.text) : null,
+  ];
+}
+
 function renderWallet() {
   const allHeld = state.wallet.length === catalog.cards.length;
   return h(
@@ -449,6 +511,7 @@ function renderWallet() {
       'These decide how points and miles compare with cash back. The greyed numbers are rough starting estimates; enter your own to override them.',
     ),
     valuationControls(),
+    backupControls(),
   );
 }
 
@@ -485,6 +548,8 @@ async function start() {
     return;
   }
   state = loadState(localStorage, catalog);
+  // Offline support is a bonus: the app works without it, so a failure here is not shown to the user.
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.error);
   window.addEventListener('hashchange', () => {
     render();
     window.scrollTo(0, 0);
