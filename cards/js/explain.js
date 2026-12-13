@@ -81,3 +81,31 @@ export function describeFees(card) {
     card.foreignTransactionFeePct === 0 ? 'no foreign fee' : `${trim(card.foreignTransactionFeePct, 2)}% foreign fee`;
   return `${annual}, ${foreign}`;
 }
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "31 Dec 2026" from "2026-12-31". */
+export function formatDate(date) {
+  const [year, month, day] = date.split('-').map(Number);
+  return `${day} ${MONTHS[month - 1]} ${year}`;
+}
+
+/** What a credit is worth this period: "$35", "1 free night", "10,000 miles off". */
+export function describeCreditAmount(item) {
+  const { unit } = item.credit;
+  if (unit === 'usd') return formatDollars(item.amount);
+  if (unit === 'membership') return 'Membership';
+  const count = item.amount.toLocaleString('en-US');
+  if (unit === 'night') return `${count} free night${item.amount === 1 ? '' : 's'}`;
+  return `${count} ${unit} off`;
+}
+
+/** When a credit must be used by, or when it becomes available. */
+export function describeDeadline(item) {
+  if (item.status === 'not_yet') return `Starts ${formatDate(item.availableFrom)}`;
+  if (item.status === 'used' && item.availableFrom) return `Available again ${formatDate(item.availableFrom)}`;
+  if (item.status === 'needs_open_date') return 'Add the date you opened this card to see when this resets';
+  if (item.daysLeft === null) return 'No deadline';
+  if (item.daysLeft === 0) return 'Ends today';
+  return `${item.daysLeft} day${item.daysLeft === 1 ? '' : 's'} left, until ${formatDate(item.periodEnd)}`;
+}

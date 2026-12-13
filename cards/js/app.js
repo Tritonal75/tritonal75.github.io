@@ -1,5 +1,15 @@
+import { listCredits, localToday, needsSpend, setCreditUsed, summarizeCredits } from './credits.js';
 import { rankCards, resolveSelections } from './engine.js';
-import { describeEarnRates, describeEarned, describeFees, explainResult, formatDollars, formatPct } from './explain.js';
+import {
+  describeCreditAmount,
+  describeDeadline,
+  describeEarnRates,
+  describeEarned,
+  describeFees,
+  explainResult,
+  formatDollars,
+  formatPct,
+} from './explain.js';
 import { loadState, saveState } from './store.js';
 
 const root = document.getElementById('app');
@@ -47,7 +57,8 @@ function update(mutate) {
 }
 
 const walletCards = () => catalog.cards.filter((card) => state.wallet.includes(card.id));
-const currentView = () => (location.hash === '#wallet' ? 'wallet' : 'best');
+const VIEWS = ['best', 'credits', 'wallet'];
+const currentView = () => VIEWS.find((name) => location.hash === `#${name}`) ?? 'best';
 
 // ---------- Best card ----------
 
@@ -168,6 +179,121 @@ function renderBest() {
     ),
     h('h2', {}, 'Your cards, best first'),
     results,
+  );
+}
+
+// ---------- Credits ----------
+
+const SPEND_PERIODS = {
+  calendar_year: 'in a calendar year',
+  card_year: 'in a card year',
+  fixed_window: 'in the same dates',
+};
+const URGENT_DAYS = 14;
+const SOON_DAYS = 30;
+
+function creditTags(item) {
+  const { credit } = item;
+  const tags = [];
+  if (credit.spendRequirement) {
+    const { amount, period } = credit.spendRequirement;
+    tags.push(`Earned after ${formatDollars(amount)} of spend ${SPEND_PERIODS[period] ?? ''}`.trim());
+  }
+  if (credit.enrollmentRequired) tags.push('Needs enrolment');
+  if (item.periodAssumed) tags.push('Reset date assumed: the issuer only says "per year"');
+  return tags;
+}
+
+function creditRow(item, today) {
+  const card = catalog.cards.find((c) => c.id === item.cardId);
+  const tickable = item.status === 'available' || item.status === 'used';
+  const urgent = item.status === 'available' && item.daysLeft !== null && item.daysLeft <= URGENT_DAYS;
+  const title = h('span', { class: 'credit-title' }, h('strong', {}, item.credit.name), h('small', {}, card.shortName));
+  return h(
+    'li',
+    { class: `credit ${item.status}${urgent ? ' urgent' : ''}` },
+    h(
+      'div',
+      { class: 'credit-head' },
+      tickable
+        ? h(
+            'label',
+            { class: 'check' },
+            h('input', {
+              type: 'checkbox',
+              checked: item.status === 'used',
+              'aria-label': `${item.credit.name} used`,
+              onchange: (event) =>
+                update((s) => {
+                  s.creditUse = setCreditUsed(s.creditUse, item, event.target.checked, today);
+                }),
+            }),
+            title,
+          )
+        : title,
+      h('span', { class: 'credit-amount' }, describeCreditAmount(item)),
+    ),
+    h('p', { class: 'credit-deadline' }, describeDeadline(item)),
+    creditTags(item).map((tag) => h('p', { class: 'credit-tag' }, tag)),
+    h(
+      'details',
+      {},
+      h('summary', {}, 'What counts'),
+      h('p', {}, item.credit.eligible),
+      item.credit.note ? h('p', {}, item.credit.note) : null,
+    ),
+  );
+}
+
+function renderCredits() {
+  if (state.wallet.length === 0) {
+    return h(
+      'section',
+      { class: 'empty' },
+      h('h1', {}, 'Your credits'),
+      h('p', {}, 'Add your cards to see the credits that come with them and when each one resets.'),
+      h('a', { class: 'button', href: '#wallet' }, 'Set up your wallet'),
+    );
+  }
+
+  const today = localToday();
+  const items = listCredits(walletCards(), today, state);
+  const summary = summarizeCredits(items, SOON_DAYS);
+  const group = (matches, heading, intro) => {
+    const rows = items.filter(matches);
+    if (rows.length === 0) return null;
+    return [h('h2', {}, `${heading} (${rows.length})`), intro, h('ul', { class: 'credits' }, rows.map((item) => creditRow(item, today)))];
+  };
+
+  return h(
+    'section',
+    {},
+    h('h1', {}, 'Your credits'),
+    items.length === 0
+      ? h('p', { class: 'hint' }, 'None of the cards in your wallet come with credits.')
+      : h(
+          'p',
+          { class: 'summary' },
+          h('strong', {}, `${summary.count} to use, worth about ${formatDollars(Math.round(summary.dollars))}.`),
+          summary.endingSoon > 0 ? ` ${summary.endingSoon} of them end within ${SOON_DAYS} days.` : null,
+        ),
+    group(
+      (item) => item.status === 'available' && !needsSpend(item),
+      'To use',
+      h('p', { class: 'hint' }, 'Soonest deadline first. Tick each one when you have used it.'),
+    ),
+    group(
+      (item) => item.status === 'available' && needsSpend(item),
+      'Unlocked by spending',
+      h('p', { class: 'hint' }, 'You only get these after putting enough spend on the card. They are not counted in the total above.'),
+    ),
+    group(
+      (item) => item.status === 'needs_open_date',
+      'Needs your card open date',
+      h('p', { class: 'hint' }, 'These reset on your card anniversary. ', h('a', { href: '#wallet' }, 'Add the open date in Wallet'), '.'),
+    ),
+    group((item) => item.status === 'used', 'Used', null),
+    group((item) => item.status === 'not_yet', 'Coming up', null),
   );
 }
 
@@ -339,9 +465,12 @@ function render() {
       storageWorks
         ? null
         : h('p', { class: 'warning', role: 'alert' }, 'This browser is not saving your changes, so they will be lost when you close the page.'),
-      view === 'wallet' ? renderWallet() : renderBest(),
+      { best: renderBest, credits: renderCredits, wallet: renderWallet }[view](),
     ),
-    h('nav', { class: 'tabs', 'aria-label': 'Sections' }, tab('best', '#best', 'Best card'), tab('wallet', '#wallet', 'Wallet')),
+    h('nav', { class: 'tabs', 'aria-label': 'Sections' }, tab('best', '#best', 'Best card'),
+      tab('credits', '#credits', 'Credits'),
+      tab('wallet', '#wallet', 'Wallet'),
+    ),
   );
 }
 

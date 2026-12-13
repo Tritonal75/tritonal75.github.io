@@ -4,7 +4,7 @@
 export const STORAGE_KEY = 'cards.state.v1';
 
 export function emptyState() {
-  return { wallet: [], openDates: {}, selections: {}, capSpend: {}, valuations: {} };
+  return { wallet: [], openDates: {}, selections: {}, capSpend: {}, valuations: {}, creditUse: {} };
 }
 
 const isPlainObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -42,6 +42,20 @@ export function normalizeState(raw, catalog) {
       const spent = byRule[rule.id];
       if (rule.cap && Number.isFinite(spent) && spent > 0) {
         (state.capSpend[id] ??= {})[rule.id] = spent;
+      }
+    }
+  }
+
+  for (const [id, byCredit] of Object.entries(isPlainObject(raw.creditUse) ? raw.creditUse : {})) {
+    const card = cardsById.get(id);
+    if (!card || !isPlainObject(byCredit)) continue;
+    for (const credit of card.credits) {
+      const periods = byCredit[credit.id];
+      if (!isPlainObject(periods)) continue;
+      for (const [key, value] of Object.entries(periods)) {
+        // 'last' holds the date a multi-year credit was used; every other key is a period that was ticked off.
+        const valid = key === 'last' ? isDate(value) : /^[\w-]+$/.test(key) && value === true;
+        if (valid) ((state.creditUse[id] ??= {})[credit.id] ??= {})[key] = value;
       }
     }
   }

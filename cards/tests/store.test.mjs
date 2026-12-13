@@ -26,6 +26,7 @@ test('state survives a save and load', () => {
     selections: { 'td-cash': ['gas', 'dining'] },
     capSpend: { 'amex-blue-cash-preferred': { groceries: 1200 } },
     valuations: { amex_mr: 1.6 },
+    creditUse: { 'amex-platinum': { resy: { '2026-Q04': true }, 'global-entry': { last: '2026-12-13' } } },
   };
   const storage = fakeStorage();
   assert.equal(saveState(storage, state), true);
@@ -55,6 +56,10 @@ test('saved data that no longer matches the catalogue is dropped', () => {
         'amex-blue-cash-everyday': { gas: 250, groceries: '300' },
       },
       valuations: { amex_mr: 0, delta_skymiles: 1.1, usd_cashback: 5, made_up: 2 },
+      creditUse: {
+        'amex-platinum': { resy: { '2026-Q04': true, '2026-Q03': 'yes' }, 'global-entry': { last: 'soon' }, gone: { x: true } },
+        'not-a-card': { resy: { '2026-Q04': true } },
+      },
     },
     catalog,
   );
@@ -64,6 +69,7 @@ test('saved data that no longer matches the catalogue is dropped', () => {
     selections: { 'td-cash': ['gas', null] },
     capSpend: { 'amex-blue-cash-everyday': { gas: 250 } },
     valuations: { delta_skymiles: 1.1 },
+    creditUse: { 'amex-platinum': { resy: { '2026-Q04': true } } },
   });
 });
 

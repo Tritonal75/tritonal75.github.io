@@ -93,6 +93,25 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .result-earned { margin: .2rem 0 0; font-size: .925rem; }
 .result-why { margin-top: .3rem; font-size: .875rem; color: var(--muted); }
 
+/* Credits */
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; padding: .85rem 1rem; }
+.credits { display: grid; gap: .6rem; }
+.credit { background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; padding: .6rem 1rem .75rem; }
+.credit.urgent { border-color: var(--warn); }
+.credit.used, .credit.not_yet { opacity: .7; }
+.credit-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; }
+.credit-title strong, .credit-title small { display: block; }
+.credit-title small { color: var(--muted); font-size: .8rem; }
+.credit.used .credit-title strong { text-decoration: line-through; }
+.credit-amount { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.credit-deadline { margin: .2rem 0 0; font-size: .9rem; }
+.credit.urgent .credit-deadline { color: var(--warn); font-weight: 600; }
+.credit-tag { margin: .2rem 0 0; font-size: .85rem; color: var(--muted); }
+.credit details { margin-top: .4rem; font-size: .875rem; color: var(--muted); }
+.credit summary { cursor: pointer; color: var(--accent); min-height: 1.75rem; }
+.credit details p { margin: .3rem 0 0; }
+a { color: var(--accent); }
+
 /* Wallet */
 .wallet { display: grid; gap: .6rem; }
 .wallet-card { background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; padding: .5rem 1rem; }
