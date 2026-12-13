@@ -1,0 +1,19 @@
+{
+  "categories": [
+    { "id": "flights_direct", "name": "Flights (booked with the airline)", "kind": "category" },
+    { "id": "amex_travel_flights", "name": "Flights (booked on Amex Travel)", "kind": "category" },
+    { "id": "hotels_direct", "name": "Hotels (booked with the hotel)", "kind": "category" },
+    { "id": "amex_travel_hotels", "name": "Prepaid hotels (booked on Amex Travel)", "kind": "category" },
+    { "id": "travel_other", "name": "Other travel (car rental, cruises, trains, travel agencies)", "kind": "category" },
+    { "id": "dining", "name": "Restaurants and dining", "kind": "category" },
+    { "id": "groceries", "name": "Supermarkets and grocery stores", "kind": "category" },
+    { "id": "gas", "name": "Gas stations", "kind": "category" },
+    { "id": "transit", "name": "Transit (rideshare, taxis, parking, tolls, trains, buses)", "kind": "category" },
+    { "id": "streaming", "name": "Streaming subscriptions", "kind": "category" },
+    { "id": "online_retail", "name": "Online retail", "kind": "category" },
+    { "id": "entertainment", "name": "Entertainment (cinemas, tickets, attractions)", "kind": "category" },
+    { "id": "delta", "name": "Delta (purchases made directly with Delta)", "kind": "brand" },
+    { "id": "united", "name": "United (purchases made directly with United)", "kind": "brand" },
+    { "id": "marriott", "name": "Marriott Bonvoy hotels", "kind": "brand" }
+  ]
+}

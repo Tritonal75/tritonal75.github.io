@@ -1,0 +1,39 @@
+{
+  "id": "td-cash",
+  "name": "TD Cash Credit Card",
+  "issuer": "td",
+  "network": "visa",
+  "rewardCurrency": "usd_cashback",
+  "annualFee": { "amount": 0 },
+  "foreignTransactionFeePct": 3,
+  "baseRate": 1,
+  "earnRates": [],
+  "selectableRates": {
+    "tiers": [
+      { "rate": 3, "defaultCategory": "dining" },
+      { "rate": 2, "defaultCategory": "groceries" }
+    ],
+    "options": ["dining", "entertainment", "gas", "groceries", "travel_other"],
+    "changeFrequency": "quarterly",
+    "note": "You choose one category for 3% and one for 2% each quarter. TD's Travel option covers airline tickets, hotels, car rental, trains, buses, travel agencies, cruises, parking and tolls. Superstores and warehouse clubs earn only 1% whatever the category."
+  },
+  "credits": [],
+  "perks": [
+    { "id": "visa-benefits", "name": "TD Bank Visa benefits", "detail": "Emergency card replacement, roadside assistance and Visa Zero Liability." }
+  ],
+  "protections": [],
+  "welcomeOffer": {
+    "description": "$200 cash back after $1,000 of purchases in the first 90 days.",
+    "spend": 1000,
+    "withinDays": 90,
+    "source": "issuer_page",
+    "verifiedAt": "2026-12-13"
+  },
+  "sources": [
+    { "url": "https://www.td.com/us/en/personal-banking/credit-cards/cash-card", "verifiedAt": "2026-12-13" }
+  ],
+  "openQuestions": [
+    "TD's Travel option is broader than any single app category (it includes flights and hotels); the engine needs to map it to several categories.",
+    "Protection details sit on TD's separate Visa benefits page, which has not been read."
+  ]
+}

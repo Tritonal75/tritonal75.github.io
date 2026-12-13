@@ -1,0 +1,118 @@
+{
+  "id": "chase-marriott-bonvoy-boundless",
+  "name": "Marriott Bonvoy Boundless Credit Card",
+  "issuer": "chase",
+  "network": "visa",
+  "rewardCurrency": "marriott_bonvoy",
+  "annualFee": { "amount": 95 },
+  "foreignTransactionFeePct": 0,
+  "baseRate": 2,
+  "earnRates": [
+    {
+      "id": "marriott",
+      "categories": ["marriott"],
+      "rate": 6,
+      "note": "Hotels participating in Marriott Bonvoy. The advertised 17X adds up to 11X that Marriott gives members and Silver Elites, which is not from the card."
+    },
+    {
+      "id": "everyday",
+      "categories": ["groceries", "gas", "dining"],
+      "rate": 3,
+      "cap": { "amount": 6000, "period": "year_unspecified", "rateAfterCap": 2 },
+      "note": "First $6,000 of combined spend each year at grocery stores, gas stations and dining."
+    }
+  ],
+  "credits": [
+    {
+      "id": "anniversary-free-night",
+      "name": "Anniversary Free Night Award",
+      "amount": 1,
+      "unit": "night",
+      "period": "card_year",
+      "form": "free_night",
+      "enrollmentRequired": false,
+      "eligible": "One night at a property with a redemption level up to 35,000 points. Resort fees and incidentals are not covered.",
+      "startsAfterFirstRenewal": true,
+      "note": "Deposited up to 8 weeks after each account anniversary."
+    },
+    {
+      "id": "airline-credit-2026-h2",
+      "name": "Airline Credit (second half of 2026)",
+      "amount": 50,
+      "unit": "usd",
+      "period": "fixed_window",
+      "form": "statement_credit",
+      "enrollmentRequired": null,
+      "eligible": "Purchases made directly with airlines.",
+      "spendRequirement": { "amount": 250, "period": "fixed_window", "scope": "Purchases made directly with airlines in the same window." },
+      "startsOn": "2026-06-04",
+      "endsOn": "2026-12-31",
+      "note": "Cardmembers who held the card by 7 January 2026 must complete a one-time activation."
+    },
+    {
+      "id": "airline-credit-2027-h1",
+      "name": "Airline Credit (first half of 2027)",
+      "amount": 50,
+      "unit": "usd",
+      "period": "fixed_window",
+      "form": "statement_credit",
+      "enrollmentRequired": null,
+      "eligible": "Purchases made directly with airlines.",
+      "spendRequirement": { "amount": 250, "period": "fixed_window", "scope": "Purchases made directly with airlines in the same window." },
+      "startsOn": "2027-01-01",
+      "endsOn": "2027-06-30",
+      "note": "Cardmembers who held the card by 7 January 2026 must complete a one-time activation."
+    },
+    {
+      "id": "dashpass",
+      "name": "Complimentary DashPass",
+      "amount": null,
+      "unit": "membership",
+      "period": "fixed_window",
+      "form": "membership",
+      "enrollmentRequired": true,
+      "eligible": "12 months of DashPass for DoorDash and Caviar when first activated with the card. Auto-renews at the monthly rate afterwards.",
+      "startsOn": "2025-02-01",
+      "endsOn": "2027-12-31"
+    },
+    {
+      "id": "doordash-non-restaurant",
+      "name": "DoorDash non-restaurant discount",
+      "amount": 10,
+      "unit": "usd",
+      "period": "monthly",
+      "form": "partner_credit",
+      "enrollmentRequired": true,
+      "eligible": "One qualifying non-restaurant DoorDash order while enrolled in DashPass.",
+      "endsOn": "2027-12-31",
+      "note": "Monthly if DashPass was first activated between 1 September 2026 and 31 December 2027; quarterly if activated between 1 February 2025 and 31 August 2026."
+    }
+  ],
+  "perks": [
+    { "id": "silver-status", "name": "Automatic Silver Elite status", "detail": "Marriott Bonvoy Silver Elite each calendar year as a cardmember." },
+    { "id": "elite-night-credits", "name": "Elite Night Credits", "detail": "15 Elite Night Credits each calendar year, plus 1 for every $5,000 spent." },
+    { "id": "path-to-gold", "name": "Path to Gold status", "detail": "Gold Elite status after $35,000 of purchases in a calendar year." }
+  ],
+  "protections": [
+    { "type": "rental_car", "detail": "Theft and collision cover when you decline the rental company's insurance and charge the whole rental to the card. Secondary to personal insurance in the US." },
+    { "type": "trip_delay", "detail": "Delay over 12 hours or requiring an overnight stay: up to $500 per covered traveller." },
+    { "type": "baggage_delay", "detail": "Up to $100 a day for 5 days when baggage is delayed over 6 hours." },
+    { "type": "lost_luggage", "detail": "Up to $3,000 per covered traveller." },
+    { "type": "purchase_protection", "detail": "120 days from purchase, up to $500 per item. New York residents: 90 days." },
+    { "type": "extended_warranty", "detail": "1 extra year on US manufacturer warranties of 3 years or less." }
+  ],
+  "welcomeOffer": {
+    "description": "3 Free Night Awards (each up to 50,000 points) after $3,000 of purchases in the first 3 months.",
+    "spend": 3000,
+    "withinDays": 90,
+    "source": "issuer_page",
+    "verifiedAt": "2026-12-13"
+  },
+  "sources": [
+    { "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless", "verifiedAt": "2026-12-13" }
+  ],
+  "openQuestions": [
+    "The page says the $6,000 cap applies 'annually' without saying calendar year or card year.",
+    "The welcome offer window is stated as 3 months; 90 days is an approximation."
+  ]
+}

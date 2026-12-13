@@ -1,0 +1,10 @@
+{
+  "note": "centsPerUnit is the default value of one reward unit in US cents. Cash back is exact. The points and miles values are unsourced starting estimates and are meant to be overridden in the app's settings.",
+  "currencies": [
+    { "id": "usd_cashback", "name": "Cash back", "unitName": "%", "centsPerUnit": 1, "estimate": false },
+    { "id": "amex_mr", "name": "Amex Membership Rewards", "unitName": "point", "centsPerUnit": 2.0, "estimate": true },
+    { "id": "delta_skymiles", "name": "Delta SkyMiles", "unitName": "mile", "centsPerUnit": 1.2, "estimate": true },
+    { "id": "marriott_bonvoy", "name": "Marriott Bonvoy", "unitName": "point", "centsPerUnit": 0.7, "estimate": true },
+    { "id": "united_mileageplus", "name": "United MileagePlus", "unitName": "mile", "centsPerUnit": 1.2, "estimate": true }
+  ]
+}
