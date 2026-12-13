@@ -1,6 +1,7 @@
 {
   "id": "amex-platinum",
   "name": "The Platinum Card from American Express",
+  "shortName": "Amex Platinum",
   "issuer": "amex",
   "network": "amex",
   "rewardCurrency": "amex_mr",

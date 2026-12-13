@@ -147,6 +147,7 @@ for (const currency of currencyList) {
 
 const categoryIds = new Set(categoryList.map((c) => c.id));
 for (const category of categoryList) {
+  if (!category.name || !category.shortName) errors.push(`categories.json: "${category.id}" needs a name and a shortName`);
   for (const implied of category.implies ?? []) {
     if (!categoryIds.has(implied)) errors.push(`categories.json: "${category.id}" implies unknown category "${implied}"`);
   }

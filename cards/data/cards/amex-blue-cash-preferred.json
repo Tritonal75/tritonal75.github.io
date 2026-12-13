@@ -1,6 +1,7 @@
 {
   "id": "amex-blue-cash-preferred",
   "name": "Blue Cash Preferred Card from American Express",
+  "shortName": "Blue Cash Preferred",
   "issuer": "amex",
   "network": "amex",
   "rewardCurrency": "usd_cashback",

@@ -1,6 +1,7 @@
 {
   "id": "chase-marriott-bonvoy-boundless",
   "name": "Marriott Bonvoy Boundless Credit Card",
+  "shortName": "Marriott Boundless",
   "issuer": "chase",
   "network": "visa",
   "rewardCurrency": "marriott_bonvoy",

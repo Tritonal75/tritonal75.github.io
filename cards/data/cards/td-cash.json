@@ -1,6 +1,7 @@
 {
   "id": "td-cash",
   "name": "TD Cash Credit Card",
+  "shortName": "TD Cash",
   "issuer": "td",
   "network": "visa",
   "rewardCurrency": "usd_cashback",

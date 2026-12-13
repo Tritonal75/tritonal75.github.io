@@ -2,10 +2,11 @@
   "$comment": "Schema for one card file in cards/data/cards/. Checked by cards/tools/validate.mjs, which supports the subset of JSON Schema used here. Rates are reward units per $1 spent, counting only what the card itself pays (never loyalty-programme points). For cash back cards 3 means 3%.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "issuer", "network", "rewardCurrency", "annualFee", "foreignTransactionFeePct", "baseRate", "earnRates", "credits", "perks", "protections", "welcomeOffer", "sources", "openQuestions"],
+  "required": ["id", "name", "shortName", "issuer", "network", "rewardCurrency", "annualFee", "foreignTransactionFeePct", "baseRate", "earnRates", "credits", "perks", "protections", "welcomeOffer", "sources", "openQuestions"],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "name": { "type": "string" },
+    "shortName": { "type": "string" },
     "issuer": { "type": "string", "enum": ["amex", "chase", "td"] },
     "network": { "type": "string", "enum": ["amex", "visa", "mastercard"] },
     "rewardCurrency": { "type": "string" },

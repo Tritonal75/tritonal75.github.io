@@ -1,6 +1,7 @@
 {
   "id": "amex-blue-cash-everyday",
   "name": "Blue Cash Everyday Card from American Express",
+  "shortName": "Blue Cash Everyday",
   "issuer": "amex",
   "network": "amex",
   "rewardCurrency": "usd_cashback",

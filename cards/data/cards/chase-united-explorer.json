@@ -1,6 +1,7 @@
 {
   "id": "chase-united-explorer",
   "name": "United Explorer Card",
+  "shortName": "United Explorer",
   "issuer": "chase",
   "network": "visa",
   "rewardCurrency": "united_mileageplus",

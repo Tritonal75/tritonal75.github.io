@@ -1,6 +1,7 @@
 {
   "id": "amex-delta-skymiles-gold",
   "name": "Delta SkyMiles Gold American Express Card",
+  "shortName": "Delta SkyMiles Gold",
   "issuer": "amex",
   "network": "amex",
   "rewardCurrency": "delta_skymiles",
