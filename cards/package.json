@@ -1,0 +1,9 @@
+{
+  "name": "cards",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "test": "node tools/validate.mjs && node --test tests/*.test.mjs"
+  }
+}

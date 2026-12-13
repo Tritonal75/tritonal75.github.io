@@ -15,6 +15,7 @@ const typeOf = (v) => (v === null ? 'null' : Array.isArray(v) ? 'array' : typeof
 // Supports the JSON Schema subset used by card.schema.json: type, enum,
 // pattern, minimum, required, properties, additionalProperties: false,
 // items, minItems, anyOf and local $ref.
+// additionalProperties may also be a schema applied to every unlisted key.
 function check(value, schema, root, path, errors) {
   if (schema.$ref) {
     const target = schema.$ref.replace(/^#\//, '').split('/').reduce((node, key) => node?.[key], root);
@@ -61,6 +62,9 @@ function check(value, schema, root, path, errors) {
       const childSchema = schema.properties?.[key];
       if (childSchema) check(child, childSchema, root, `${path}.${key}`, errors);
       else if (schema.additionalProperties === false) errors.push(`${path}: unknown property "${key}"`);
+      else if (typeOf(schema.additionalProperties) === 'object') {
+        check(child, schema.additionalProperties, root, `${path}.${key}`, errors);
+      }
     }
   }
 }
@@ -78,6 +82,7 @@ function crossChecks(card, fileId, categoryIds, currencyIds, errors) {
     ...(card.earnRates ?? []).flatMap((r) => r.categories ?? []),
     ...(card.selectableRates?.options ?? []),
     ...(card.selectableRates?.tiers ?? []).map((t) => t.defaultCategory).filter(Boolean),
+    ...Object.values(card.selectableRates?.optionCoverage ?? {}).flat(),
   ];
   for (const id of usedCategories) {
     if (!categoryIds.has(id)) at(`unknown category "${id}"`);
@@ -109,6 +114,9 @@ function crossChecks(card, fileId, categoryIds, currencyIds, errors) {
   const selectable = card.selectableRates;
   if (selectable) {
     if (selectable.tiers.length > selectable.options.length) at('more selectable tiers than options');
+    for (const option of Object.keys(selectable.optionCoverage ?? {})) {
+      if (!selectable.options.includes(option)) at(`optionCoverage names "${option}", which is not a selectable option`);
+    }
     for (const tier of selectable.tiers) {
       if (tier.defaultCategory && !selectable.options.includes(tier.defaultCategory)) {
         at(`default category "${tier.defaultCategory}" is not one of the selectable options`);
@@ -138,6 +146,11 @@ for (const currency of currencyList) {
 }
 
 const categoryIds = new Set(categoryList.map((c) => c.id));
+for (const category of categoryList) {
+  for (const implied of category.implies ?? []) {
+    if (!categoryIds.has(implied)) errors.push(`categories.json: "${category.id}" implies unknown category "${implied}"`);
+  }
+}
 const currencyIds = new Set(currencyList.map((c) => c.id));
 const fileIds = readdirSync(join(dataDir, 'cards'))
   .filter((name) => name.endsWith('.json'))
