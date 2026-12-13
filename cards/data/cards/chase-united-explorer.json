@@ -1,0 +1,139 @@
+{
+  "id": "chase-united-explorer",
+  "name": "United Explorer Card",
+  "shortName": "United Explorer",
+  "issuer": "chase",
+  "network": "visa",
+  "rewardCurrency": "united_mileageplus",
+  "annualFee": { "amount": 150, "firstYearAmount": 0 },
+  "foreignTransactionFeePct": 0,
+  "baseRate": 1,
+  "earnRates": [
+    {
+      "id": "united",
+      "categories": ["united"],
+      "rate": 3,
+      "note": "Eligible United purchases. The advertised 9X on flights adds 6X that United gives MileagePlus members, which is not from the card."
+    },
+    { "id": "hotels", "categories": ["hotels_direct"], "rate": 2, "note": "Hotel stays booked with the hotel." },
+    { "id": "dining", "categories": ["dining"], "rate": 2, "note": "Dining, including eligible delivery services." }
+  ],
+  "credits": [
+    {
+      "id": "united-travel-credit",
+      "name": "United Travel Credit",
+      "amount": 100,
+      "unit": "usd",
+      "period": "calendar_year",
+      "form": "travel_credit",
+      "enrollmentRequired": false,
+      "eligible": "United TravelBank cash for United or United Express flights. Expires 12 months after issue.",
+      "spendRequirement": { "amount": 10000, "period": "calendar_year", "scope": "Purchases on the card." }
+    },
+    {
+      "id": "united-hotels",
+      "name": "United Hotels Credit",
+      "amount": 100,
+      "unit": "usd",
+      "period": "card_year",
+      "form": "statement_credit",
+      "enrollmentRequired": false,
+      "eligible": "$50 each on your first and second prepaid stays of $50 or more booked through United Hotels with 'Pay Now'."
+    },
+    {
+      "id": "rideshare",
+      "name": "Rideshare Credit",
+      "amount": 5,
+      "unit": "usd",
+      "period": "monthly",
+      "form": "statement_credit",
+      "enrollmentRequired": true,
+      "eligible": "Rideshare purchases paid with the card. Up to $60 per calendar year."
+    },
+    {
+      "id": "avis-budget",
+      "name": "Avis or Budget Travel Credit",
+      "amount": 50,
+      "unit": "usd",
+      "period": "card_year",
+      "form": "travel_credit",
+      "enrollmentRequired": false,
+      "eligible": "$25 in United TravelBank cash on each of your first two Avis or Budget rentals booked through MileagePlus Travel."
+    },
+    {
+      "id": "jsx",
+      "name": "JSX Credit",
+      "amount": 100,
+      "unit": "usd",
+      "period": "card_year",
+      "form": "statement_credit",
+      "enrollmentRequired": false,
+      "eligible": "Flights purchased directly with JSX."
+    },
+    {
+      "id": "instacart",
+      "name": "Instacart Credit",
+      "amount": 10,
+      "unit": "usd",
+      "period": "monthly",
+      "form": "partner_credit",
+      "enrollmentRequired": true,
+      "eligible": "One $10 credit in your Instacart account each month you hold an active Instacart+ membership, after activating the complimentary Chase Instacart+ offer.",
+      "startsOn": "2025-03-23",
+      "endsOn": "2027-12-31",
+      "note": "The Instacart+ offer is 3 months complimentary, then a discounted annual rate."
+    },
+    {
+      "id": "award-flight-discount",
+      "name": "10,000-mile award flight discount",
+      "amount": 10000,
+      "unit": "miles",
+      "period": "calendar_year",
+      "form": "award_discount",
+      "enrollmentRequired": false,
+      "eligible": "One discount for an award flight on United or United Express that costs more than 10,000 miles.",
+      "spendRequirement": { "amount": 20000, "period": "calendar_year", "scope": "Purchases on the card." }
+    },
+    {
+      "id": "global-entry",
+      "name": "Global Entry, TSA PreCheck or NEXUS Fee Credit",
+      "amount": 120,
+      "unit": "usd",
+      "period": "every_4_years",
+      "form": "statement_credit",
+      "enrollmentRequired": false,
+      "eligible": "The application fee for one of the three programmes, charged to the card."
+    }
+  ],
+  "perks": [
+    { "id": "checked-bag", "name": "Free first checked bag", "detail": "For the primary cardmember and one companion on the same reservation, when the ticket is bought with the card and includes your MileagePlus number." },
+    { "id": "club-passes", "name": "United Club one-time passes", "detail": "2 passes after account opening and every 12 months after." },
+    { "id": "priority-boarding", "name": "Group 2 priority boarding", "detail": "For the primary cardmember and companions on the same reservation, on United- and United Express-operated flights." },
+    { "id": "inflight-savings", "name": "25% back on in-flight purchases", "detail": "A statement credit on food, beverages and Wi-Fi on United-operated flights and on premium drinks in United Clubs." },
+    { "id": "award-pricing", "name": "Cardmember award pricing", "detail": "At least 10% fewer miles on award flights on United or United Express." },
+    { "id": "premier-qualifying-points", "name": "Premier Qualifying Points", "detail": "1 PQP per $20 of purchases, up to 1,000 PQP per calendar year." }
+  ],
+  "protections": [
+    { "type": "rental_car", "detail": "Primary cover up to $60,000 for theft and collision on most vehicles with an MSRP of $125,000 or less, when you decline the rental company's insurance and charge the whole rental to the card. New York residents: secondary inside the US." },
+    { "type": "trip_cancellation", "detail": "Up to $1,500 per covered traveller and $6,000 per trip." },
+    { "type": "trip_delay", "detail": "Delay over 12 hours or requiring an overnight stay: up to $500 per covered traveller." },
+    { "type": "baggage_delay", "detail": "Up to $100 a day for 3 days when baggage is delayed over 6 hours." },
+    { "type": "lost_luggage", "detail": "Up to $3,000 per covered traveller. New York residents: $2,000 per bag and $10,000 per trip." },
+    { "type": "purchase_protection", "detail": "120 days from purchase, up to $10,000 per item. New York residents: 90 days." },
+    { "type": "extended_warranty", "detail": "1 extra year on US manufacturer warranties of 3 years or less." }
+  ],
+  "welcomeOffer": {
+    "description": "70,000 miles after $3,000 of purchases in the first 3 months, plus 10,000 miles for adding an authorised user in the first 3 months.",
+    "spend": 3000,
+    "withinDays": 90,
+    "source": "issuer_page",
+    "verifiedAt": "2026-12-13"
+  },
+  "sources": [
+    { "url": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer", "verifiedAt": "2026-12-13" }
+  ],
+  "openQuestions": [
+    "The fine print also describes a '$100 United Annual Travel Credit' for seven United purchases of $100 or more per card year. Only the $10,000-spend credit is in the headline benefits; whether both apply is unclear.",
+    "The welcome offer window is stated as 3 months; 90 days is an approximation."
+  ]
+}

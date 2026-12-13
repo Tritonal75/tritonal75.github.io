@@ -1,0 +1,20 @@
+{
+  "$comment": "A brand purchase also counts as every category listed under implies, so a Delta ticket earns flight rates too.",
+  "categories": [
+    {"id": "flights_direct", "name": "Flights (booked with the airline)", "shortName": "Flights", "kind": "category"},
+    {"id": "amex_travel_flights", "name": "Flights (booked on Amex Travel)", "shortName": "Flights via Amex Travel", "kind": "category"},
+    {"id": "hotels_direct", "name": "Hotels (booked with the hotel)", "shortName": "Hotels", "kind": "category"},
+    {"id": "amex_travel_hotels", "name": "Prepaid hotels (booked on Amex Travel)", "shortName": "Hotels via Amex Travel", "kind": "category"},
+    {"id": "travel_other", "name": "Other travel (car rental, cruises, trains, travel agencies)", "shortName": "Other travel", "kind": "category"},
+    {"id": "dining", "name": "Restaurants and dining", "shortName": "Dining", "kind": "category"},
+    {"id": "groceries", "name": "Supermarkets and grocery stores", "shortName": "Groceries", "kind": "category"},
+    {"id": "gas", "name": "Gas stations", "shortName": "Gas", "kind": "category"},
+    {"id": "transit", "name": "Transit (rideshare, taxis, parking, tolls, trains, buses)", "shortName": "Transit", "kind": "category"},
+    {"id": "streaming", "name": "Streaming subscriptions", "shortName": "Streaming", "kind": "category"},
+    {"id": "online_retail", "name": "Online retail", "shortName": "Online shopping", "kind": "category"},
+    {"id": "entertainment", "name": "Entertainment (cinemas, tickets, attractions)", "shortName": "Entertainment", "kind": "category"},
+    {"id": "delta", "name": "Delta (purchases made directly with Delta)", "shortName": "Delta", "kind": "brand", "implies": ["flights_direct"]},
+    {"id": "united", "name": "United (purchases made directly with United)", "shortName": "United", "kind": "brand", "implies": ["flights_direct"]},
+    {"id": "marriott", "name": "Marriott Bonvoy hotels", "shortName": "Marriott", "kind": "brand", "implies": ["hotels_direct"]}
+  ]
+}

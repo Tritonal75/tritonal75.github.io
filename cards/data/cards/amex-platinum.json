@@ -1,0 +1,222 @@
+{
+  "id": "amex-platinum",
+  "name": "The Platinum Card from American Express",
+  "shortName": "Amex Platinum",
+  "issuer": "amex",
+  "network": "amex",
+  "rewardCurrency": "amex_mr",
+  "annualFee": { "amount": 895 },
+  "foreignTransactionFeePct": 0,
+  "baseRate": 1,
+  "earnRates": [
+    {
+      "id": "flights",
+      "categories": ["flights_direct", "amex_travel_flights"],
+      "rate": 5,
+      "cap": { "amount": 500000, "period": "calendar_year" },
+      "note": "Flights booked directly with airlines or through American Express Travel."
+    },
+    {
+      "id": "prepaid-hotels",
+      "categories": ["amex_travel_hotels"],
+      "rate": 5,
+      "note": "Prepaid hotels booked on American Express Travel. No cap stated."
+    }
+  ],
+  "credits": [
+    {
+      "id": "hotel",
+      "name": "Hotel Credit",
+      "amount": 300,
+      "unit": "usd",
+      "period": "semiannual",
+      "form": "statement_credit",
+      "enrollmentRequired": null,
+      "eligible": "Prepaid Fine Hotels + Resorts or The Hotel Collection bookings through American Express Travel. The Hotel Collection needs a two-night minimum stay.",
+      "note": "From 1 January 2027, Fine Hotels + Resorts bookings also need a two-night minimum stay."
+    },
+    {
+      "id": "uber-cash",
+      "name": "Uber Cash",
+      "amount": 15,
+      "unit": "usd",
+      "period": "monthly",
+      "form": "uber_cash",
+      "enrollmentRequired": true,
+      "eligible": "Rides and orders in the US, paid with an Amex card selected in the Uber app.",
+      "extraByMonth": [{ "month": 12, "amount": 20 }],
+      "note": "Enrolment means adding the Platinum Card to your Uber account. Up to $200 a year."
+    },
+    {
+      "id": "uber-one",
+      "name": "Uber One Credit",
+      "amount": 120,
+      "unit": "usd",
+      "period": "calendar_year",
+      "form": "statement_credit",
+      "enrollmentRequired": null,
+      "eligible": "An auto-renewing Uber One membership bought in the US with the card."
+    },
+    {
+      "id": "airline-fee",
+      "name": "Airline Fee Credit",
+      "amount": 200,
+      "unit": "usd",
+      "period": "calendar_year",
+      "form": "statement_credit",
+      "enrollmentRequired": true,
+      "eligible": "Incidental fees such as checked bags and in-flight refreshments charged by your one selected qualifying airline.",
+      "note": "Enrolment means selecting the airline."
+    },
+    {
+      "id": "clear-plus",
+      "name": "CLEAR+ Credit",
+      "amount": 219,
+      "unit": "usd",
+      "period": "calendar_year",
+      "form": "statement_credit",
+      "enrollmentRequired": null,
+      "eligible": "An auto-renewing CLEAR+ membership, excluding taxes and fees."
+    },
+    {
+      "id": "resy",
+      "name": "Resy Credit",
+      "amount": 100,
+      "unit": "usd",
+      "period": "quarterly",
+      "form": "statement_credit",
+      "enrollmentRequired": true,
+      "eligible": "Eligible purchases with Resy, including dining at qualifying US Resy restaurants."
+    },
+    {
+      "id": "digital-entertainment",
+      "name": "Digital Entertainment Credit",
+      "amount": 25,
+      "unit": "usd",
+      "period": "monthly",
+      "form": "statement_credit",
+      "enrollmentRequired": true,
+      "eligible": "Eligible purchases at participating partners.",
+      "note": "Amex's September 2025 fact sheet named Disney+, ESPN+, Hulu, The New York Times, Peacock, The Wall Street Journal, Paramount+, YouTube Premium and YouTube TV. The current list was not on the card page."
+    },
+    {
+      "id": "lululemon",
+      "name": "lululemon Credit",
+      "amount": 75,
+      "unit": "usd",
+      "period": "quarterly",
+      "form": "statement_credit",
+      "enrollmentRequired": true,
+      "eligible": "US lululemon retail stores (excluding outlets) and lululemon.com."
+    },
+    {
+      "id": "walmart-plus",
+      "name": "Walmart+ Credit",
+      "amount": 12.95,
+      "unit": "usd",
+      "period": "monthly",
+      "form": "statement_credit",
+      "enrollmentRequired": null,
+      "eligible": "One auto-renewing monthly Walmart+ membership, up to $12.95 plus applicable taxes. Plus Ups excluded."
+    },
+    {
+      "id": "oura",
+      "name": "Oura Ring Credit",
+      "amount": 200,
+      "unit": "usd",
+      "period": "calendar_year",
+      "form": "statement_credit",
+      "enrollmentRequired": true,
+      "eligible": "An Oura Ring bought at ouraring.com."
+    },
+    {
+      "id": "saks",
+      "name": "Saks Fifth Avenue Credit",
+      "amount": 50,
+      "unit": "usd",
+      "period": "semiannual",
+      "form": "statement_credit",
+      "enrollmentRequired": true,
+      "eligible": "Purchases at Saks Fifth Avenue or saks.com. No minimum purchase."
+    },
+    {
+      "id": "equinox",
+      "name": "Equinox Credit",
+      "amount": 300,
+      "unit": "usd",
+      "period": "calendar_year",
+      "form": "statement_credit",
+      "enrollmentRequired": true,
+      "eligible": "An Equinox club membership or Equinox+ digital subscription (auto-renewing).",
+      "note": "Enrol at platinum.equinox.com."
+    },
+    {
+      "id": "global-entry",
+      "name": "Global Entry or TSA PreCheck Fee Credit",
+      "amount": 120,
+      "unit": "usd",
+      "period": "every_4_years",
+      "form": "statement_credit",
+      "enrollmentRequired": null,
+      "eligible": "The Global Entry application fee ($120), or up to $85 for a five-year TSA PreCheck membership through an official enrolment provider."
+    }
+  ],
+  "perks": [
+    {
+      "id": "lounges",
+      "name": "Global Lounge Collection",
+      "detail": "Centurion Lounges, 10 Delta Sky Club visits a year when flying an eligible Delta flight, Priority Pass membership and other partner lounges.",
+      "enrollmentRequired": true
+    },
+    {
+      "id": "hotel-status",
+      "name": "Hotel elite status",
+      "detail": "Marriott Bonvoy Gold Elite, Hilton Honors Gold, and Leaders Club Sterling from The Leading Hotels of the World.",
+      "enrollmentRequired": true
+    },
+    {
+      "id": "car-rental-status",
+      "name": "Car rental privileges",
+      "detail": "Complimentary premium status with Avis, Hertz and National.",
+      "enrollmentRequired": null
+    },
+    {
+      "id": "fine-hotels-resorts",
+      "name": "Fine Hotels + Resorts benefits",
+      "detail": "A suite of benefits, including guaranteed 4pm checkout, on bookings through American Express Travel."
+    },
+    {
+      "id": "resy-access",
+      "name": "Global Dining Access by Resy",
+      "detail": "Exclusive reservations and Priority Notify at US Resy restaurants when the card is added to your Resy profile."
+    }
+  ],
+  "protections": [
+    { "type": "trip_delay", "detail": "Delay over 6 hours on a round trip paid entirely with the card: up to $500 per trip, 2 claims per 12 months." },
+    { "type": "trip_cancellation", "detail": "Up to $10,000 per trip and $20,000 per 12 months for a round trip paid entirely with the card." },
+    { "type": "rental_car", "detail": "Secondary cover for damage or theft when you pay for the whole rental with the card and decline the rental company's waiver. Not available in Australia, Italy or New Zealand. No liability cover." },
+    { "type": "cell_phone", "detail": "Up to $800 per claim, $50 deductible, 2 claims per 12 months, when the prior month's wireless bill was paid with the card." },
+    { "type": "purchase_protection", "detail": "90 days from purchase, up to $10,000 per purchase and $50,000 per calendar year." },
+    { "type": "return_protection", "detail": "90 days from purchase, up to $300 per item and $1,000 per calendar year. US purchases only." },
+    { "type": "extended_warranty", "detail": "Up to 1 extra year on original manufacturer warranties of 5 years or less." }
+  ],
+  "welcomeOffer": {
+    "description": "Personalised at application. Third-party sites report offers as high as 175,000 points after $12,000 of spend in 6 months.",
+    "source": "third_party",
+    "verifiedAt": "2026-12-05"
+  },
+  "sources": [
+    { "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/", "verifiedAt": "2026-12-13" },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/press-kits/platinum-refresh/U-S-Consumer-Platinum-Card-Fact-Sheet.pdf",
+      "verifiedAt": "2026-12-13",
+      "note": "September 2025 fact sheet. Used only for the digital entertainment partner list and the Equinox enrolment link; its $209 CLEAR+ figure is superseded by the card page's $219."
+    }
+  ],
+  "openQuestions": [
+    "Centurion Lounge guest rules and entry time window were not in the captured page text.",
+    "The card page does not say whether the hotel, Uber One, CLEAR+, Walmart+ and Global Entry credits need enrolment.",
+    "The rate that applies after the $500,000 flight cap is not stated; the base rate is assumed.",
+    "The current digital entertainment partner list should be re-checked against Amex's benefit terms."
+  ]
+}

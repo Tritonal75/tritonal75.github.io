@@ -1,0 +1,180 @@
+{
+  "$comment": "Schema for one card file in cards/data/cards/. Checked by cards/tools/validate.mjs, which supports the subset of JSON Schema used here. Rates are reward units per $1 spent, counting only what the card itself pays (never loyalty-programme points). For cash back cards 3 means 3%.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "shortName", "issuer", "network", "rewardCurrency", "annualFee", "foreignTransactionFeePct", "baseRate", "earnRates", "credits", "perks", "protections", "welcomeOffer", "sources", "openQuestions"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "shortName": { "type": "string" },
+    "issuer": { "type": "string", "enum": ["amex", "chase", "td"] },
+    "network": { "type": "string", "enum": ["amex", "visa", "mastercard"] },
+    "rewardCurrency": { "type": "string" },
+    "annualFee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "firstYearAmount": { "type": "number", "minimum": 0 }
+      }
+    },
+    "foreignTransactionFeePct": { "type": "number", "minimum": 0 },
+    "baseRate": { "type": "number", "minimum": 0 },
+    "earnRates": { "type": "array", "items": { "$ref": "#/$defs/earnRate" } },
+    "selectableRates": { "$ref": "#/$defs/selectableRates" },
+    "credits": { "type": "array", "items": { "$ref": "#/$defs/credit" } },
+    "perks": { "type": "array", "items": { "$ref": "#/$defs/perk" } },
+    "protections": { "type": "array", "items": { "$ref": "#/$defs/protection" } },
+    "welcomeOffer": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/welcomeOffer" }] },
+    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+    "openQuestions": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "period": {
+      "type": "string",
+      "enum": ["monthly", "quarterly", "semiannual", "calendar_year", "card_year", "year_unspecified", "every_4_years", "fixed_window", "ongoing"]
+    },
+    "cap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "period"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "period": { "type": "string", "enum": ["calendar_year", "card_year", "year_unspecified"] },
+        "rateAfterCap": { "type": "number", "minimum": 0 }
+      }
+    },
+    "earnRate": {
+      "$comment": "One bonus rate. A cap applies to the combined spend across every category listed in the rule. rateAfterCap defaults to the card's baseRate.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "categories", "rate"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "categories": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "rate": { "type": "number", "minimum": 0 },
+        "usOnly": { "type": "boolean" },
+        "cap": { "$ref": "#/$defs/cap" },
+        "note": { "type": "string" }
+      }
+    },
+    "selectableRates": {
+      "$comment": "Bonus rates on categories the cardholder picks. The app asks the user which option holds each tier.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tiers", "options", "changeFrequency"],
+      "properties": {
+        "tiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rate"],
+            "properties": {
+              "rate": { "type": "number", "minimum": 0 },
+              "defaultCategory": { "type": "string" }
+            }
+          }
+        },
+        "options": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "changeFrequency": { "type": "string", "enum": ["quarterly"] },
+        "optionCoverage": {
+          "$comment": "For an option broader than one app category: the app categories it covers. Options not listed cover only themselves.",
+          "type": "object",
+          "additionalProperties": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "credit": {
+      "$comment": "A recurring or time-limited credit. amount is per period. spendRequirement means the credit is earned only after that much spend in the stated period.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "amount", "unit", "period", "form", "enrollmentRequired", "eligible"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "amount": { "type": ["number", "null"] },
+        "unit": { "type": "string", "enum": ["usd", "points", "miles", "night", "membership"] },
+        "period": { "$ref": "#/$defs/period" },
+        "form": { "type": "string", "enum": ["statement_credit", "uber_cash", "travel_credit", "award_discount", "free_night", "membership", "partner_credit"] },
+        "enrollmentRequired": { "type": ["boolean", "null"] },
+        "eligible": { "type": "string" },
+        "extraByMonth": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["month", "amount"],
+            "properties": {
+              "month": { "type": "number", "minimum": 1 },
+              "amount": { "type": "number" }
+            }
+          }
+        },
+        "spendRequirement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["amount", "period"],
+          "properties": {
+            "amount": { "type": "number", "minimum": 0 },
+            "period": { "$ref": "#/$defs/period" },
+            "scope": { "type": "string" }
+          }
+        },
+        "startsAfterFirstRenewal": { "type": "boolean" },
+        "startsOn": { "$ref": "#/$defs/date" },
+        "endsOn": { "$ref": "#/$defs/date" },
+        "note": { "type": "string" }
+      }
+    },
+    "perk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "detail"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "detail": { "type": "string" },
+        "enrollmentRequired": { "type": ["boolean", "null"] }
+      }
+    },
+    "protection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "detail"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["rental_car", "trip_delay", "trip_cancellation", "baggage_delay", "lost_luggage", "baggage_insurance", "cell_phone", "purchase_protection", "return_protection", "extended_warranty", "travel_assistance", "other"]
+        },
+        "detail": { "type": ["string", "null"] }
+      }
+    },
+    "welcomeOffer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "source", "verifiedAt"],
+      "properties": {
+        "description": { "type": "string" },
+        "spend": { "type": "number", "minimum": 0 },
+        "withinDays": { "type": "number", "minimum": 1 },
+        "source": { "type": "string", "enum": ["issuer_page", "third_party"] },
+        "verifiedAt": { "$ref": "#/$defs/date" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "verifiedAt"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://" },
+        "verifiedAt": { "$ref": "#/$defs/date" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

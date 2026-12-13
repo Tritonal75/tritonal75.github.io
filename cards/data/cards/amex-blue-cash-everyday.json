@@ -1,0 +1,64 @@
+{
+  "id": "amex-blue-cash-everyday",
+  "name": "Blue Cash Everyday Card from American Express",
+  "shortName": "Blue Cash Everyday",
+  "issuer": "amex",
+  "network": "amex",
+  "rewardCurrency": "usd_cashback",
+  "annualFee": { "amount": 0 },
+  "foreignTransactionFeePct": 2.7,
+  "baseRate": 1,
+  "earnRates": [
+    {
+      "id": "groceries",
+      "categories": ["groceries"],
+      "rate": 3,
+      "usOnly": true,
+      "cap": { "amount": 6000, "period": "year_unspecified", "rateAfterCap": 1 },
+      "note": "US supermarkets."
+    },
+    {
+      "id": "online-retail",
+      "categories": ["online_retail"],
+      "rate": 3,
+      "usOnly": true,
+      "cap": { "amount": 6000, "period": "year_unspecified", "rateAfterCap": 1 },
+      "note": "US online retail purchases."
+    },
+    {
+      "id": "gas",
+      "categories": ["gas"],
+      "rate": 3,
+      "usOnly": true,
+      "cap": { "amount": 6000, "period": "year_unspecified", "rateAfterCap": 1 },
+      "note": "US gas stations."
+    }
+  ],
+  "credits": [
+    {
+      "id": "disney-streaming",
+      "name": "Disney Streaming Credit",
+      "amount": 7,
+      "unit": "usd",
+      "period": "monthly",
+      "form": "statement_credit",
+      "enrollmentRequired": true,
+      "eligible": "An auto-renewing subscription, including a bundle, bought at DisneyPlus.com, Hulu.com or Stream.ESPN.com US websites."
+    }
+  ],
+  "perks": [],
+  "protections": [
+    { "type": "rental_car", "detail": "Secondary cover for damage or theft when you pay for the whole rental with the card and decline the rental company's waiver. Not available in Australia, Italy or New Zealand." },
+    { "type": "purchase_protection", "detail": "90 days from purchase, up to $1,000 per purchase and $50,000 per calendar year." },
+    { "type": "travel_assistance", "detail": "Global Assist Hotline when travelling more than 100 miles from home." }
+  ],
+  "welcomeOffer": null,
+  "sources": [
+    { "url": "https://www.americanexpress.com/us/credit-cards/card/blue-cash-everyday/", "verifiedAt": "2026-12-13" }
+  ],
+  "openQuestions": [
+    "Welcome offer is personalised at application and is not on the card page.",
+    "The page says each $6,000 cap is 'per year' without saying calendar year or card year.",
+    "Which merchants count as US supermarkets and US online retail are in terms that were not captured."
+  ]
+}
