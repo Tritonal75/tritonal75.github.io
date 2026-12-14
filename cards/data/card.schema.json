@@ -7,7 +7,7 @@
     "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "name": { "type": "string" },
     "shortName": { "type": "string" },
-    "issuer": { "type": "string", "enum": ["amex", "chase", "td"] },
+    "issuer": { "type": "string", "enum": ["amex", "chase", "td", "barclays"] },
     "network": { "type": "string", "enum": ["amex", "visa", "mastercard"] },
     "rewardCurrency": { "type": "string" },
     "annualFee": {

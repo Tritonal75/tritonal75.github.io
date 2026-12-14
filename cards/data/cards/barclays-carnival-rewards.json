@@ -1,0 +1,48 @@
+{
+  "id": "barclays-carnival-rewards",
+  "name": "Carnival Rewards Mastercard",
+  "shortName": "Carnival Rewards",
+  "issuer": "barclays",
+  "network": "mastercard",
+  "rewardCurrency": "carnival_rewards",
+  "annualFee": { "amount": 0 },
+  "foreignTransactionFeePct": 0,
+  "baseRate": 1,
+  "earnRates": [
+    {
+      "id": "carnival",
+      "categories": ["carnival"],
+      "rate": 3,
+      "note": "Barclays advertises \"up to 6x\" at Carnival: 3x comes from the card and up to 3x from the Carnival Rewards programme itself."
+    },
+    {
+      "id": "dining-groceries",
+      "categories": ["dining", "groceries"],
+      "rate": 2,
+      "note": "Eligible restaurants and grocery stores. Target and Walmart are excluded."
+    }
+  ],
+  "credits": [],
+  "perks": [
+    { "id": "status-stars", "name": "Status Qualifying Stars", "detail": "1 Status Qualifying Star per dollar spent on purchases, on top of any stars earned through the Carnival Rewards programme." },
+    { "id": "cruise-financing", "name": "0% APR on Carnival cruise bookings", "detail": "0% promotional APR for 6 billing cycles from the transaction date on qualifying Carnival cruise booking purchases. After that a variable APR of 18.74% to 29.74% applies." },
+    { "id": "redemption", "name": "Point redemption", "detail": "Points can be redeemed for cruises, onboard activities, shore excursions, Carnival merchandise and more." }
+  ],
+  "protections": [],
+  "welcomeOffer": {
+    "description": "20,000 points after $1,000 of purchases in the first 90 days.",
+    "spend": 1000,
+    "withinDays": 90,
+    "source": "issuer_page",
+    "verifiedAt": "2026-12-14"
+  },
+  "sources": [
+    { "url": "https://cards.barclaycardus.com/banking/cards/carnival-rewards-mastercard/", "verifiedAt": "2026-12-14" }
+  ],
+  "openQuestions": [
+    "The card in the wallet was opened as the Carnival World Mastercard earning FunPoints. Barclays' site now lists only the Carnival Rewards Mastercard, and its page does not say whether existing accounts moved to these rates.",
+    "The page does not state what a point is worth. The 1 cent default in currencies.json is an unsourced estimate.",
+    "Barclays' Terms and Conditions (www.barclaycardus.com) and the Carnival Rewards terms (www.carnival.com) have not been read: those hosts are not allowed. They would settle what counts as a Carnival purchase, whether points expire, and any account inactivity rule.",
+    "The page lists no purchase or travel protections."
+  ]
+}

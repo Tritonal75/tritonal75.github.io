@@ -25,7 +25,7 @@ file. If the host is blocked by the network settings, do not work around it:
 leave the card unchanged and say so in the pull request.
 
 Use only the issuer's own pages as sources: `americanexpress.com`,
-`creditcards.chase.com`, `td.com`. Blogs and comparison sites are allowed for
+`creditcards.chase.com`, `td.com`, `cards.barclaycardus.com`. Blogs and comparison sites are allowed for
 one thing only, an Amex welcome offer (see below), and must be marked
 `"source": "third_party"`.
 

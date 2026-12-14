@@ -15,6 +15,7 @@
     {"id": "entertainment", "name": "Entertainment (cinemas, tickets, attractions)", "shortName": "Entertainment", "kind": "category"},
     {"id": "delta", "name": "Delta (purchases made directly with Delta)", "shortName": "Delta", "kind": "brand", "implies": ["flights_direct"]},
     {"id": "united", "name": "United (purchases made directly with United)", "shortName": "United", "kind": "brand", "implies": ["flights_direct"]},
-    {"id": "marriott", "name": "Marriott Bonvoy hotels", "shortName": "Marriott", "kind": "brand", "implies": ["hotels_direct"]}
+    {"id": "marriott", "name": "Marriott Bonvoy hotels", "shortName": "Marriott", "kind": "brand", "implies": ["hotels_direct"]},
+    {"id": "carnival", "name": "Carnival (purchases made directly with Carnival)", "shortName": "Carnival", "kind": "brand", "implies": ["travel_other"]}
   ]
 }

@@ -5,6 +5,7 @@
     { "id": "amex_mr", "name": "Amex Membership Rewards", "unitName": "point", "centsPerUnit": 2.0, "estimate": true },
     { "id": "delta_skymiles", "name": "Delta SkyMiles", "unitName": "mile", "centsPerUnit": 1.2, "estimate": true },
     { "id": "marriott_bonvoy", "name": "Marriott Bonvoy", "unitName": "point", "centsPerUnit": 0.7, "estimate": true },
-    { "id": "united_mileageplus", "name": "United MileagePlus", "unitName": "mile", "centsPerUnit": 1.2, "estimate": true }
+    { "id": "united_mileageplus", "name": "United MileagePlus", "unitName": "mile", "centsPerUnit": 1.2, "estimate": true },
+    { "id": "carnival_rewards", "name": "Carnival Rewards", "unitName": "point", "centsPerUnit": 1.0, "estimate": true }
   ]
 }
